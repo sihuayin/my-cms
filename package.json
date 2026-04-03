@@ -1,0 +1,32 @@
+{
+  "name": "admin-management-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "pnpm build:shared && pnpm --filter @admin/server build",
+    "build:shared": "pnpm --filter @admin/shared build",
+    "dev:server": "pnpm --filter @admin/server dev",
+    "dev:web": "pnpm --filter @admin/web dev",
+    "dev:all": "pnpm build:shared && (pnpm --filter @admin/server dev & pnpm --filter @admin/web dev & wait)",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:migrate": "pnpm --filter @admin/server exec prisma migrate dev",
+    "db:generate": "pnpm --filter @admin/server exec prisma generate",
+    "db:push": "pnpm --filter @admin/server exec prisma db push",
+    "db:studio": "pnpm --filter @admin/server exec prisma studio",
+    "db:seed": "pnpm --filter @admin/server exec prisma db seed",
+    "setup": "pnpm install && pnpm db:generate && pnpm db:migrate && pnpm db:seed",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "turbo": "^2.4.0",
+    "typescript": "^5.4.0"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

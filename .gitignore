@@ -1,0 +1,15 @@
+node_modules
+dist
+.build
+.next
+.env
+.env.local
+*.log
+*.db
+*.db-journal
+.DS_Store
+coverage
+.turbo
+.vite
+!.env.example
+data/
